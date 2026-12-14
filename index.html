@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLIPPER AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e18;color:#f3f7ff;font-family:Arial,sans-serif;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#35d6c1}
+button{background:#102b35;color:#35d6c1;border:1px solid #245b61;padding:11px 16px;border-radius:10px}
+h1{font-size:24px;margin-top:30px}
+.muted{color:#8b9bad}
+.card{background:#111c2c;border:1px solid #233247;border-radius:16px;padding:17px;margin:14px 0}
+.balance{font-size:32px;font-weight:bold;color:#35d6c1;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coin{display:flex;justify-content:space-between;align-items:center}
+.coin b{display:block;margin-bottom:7px}
+.green{color:#35d6a0}
+.red{color:#ff6677}
+.actions{display:flex;gap:10px;margin-top:15px}
+.actions button{flex:1;cursor:pointer}
+.primary{background:#20b99f;color:#06131b;font-weight:bold}
+nav{display:flex;justify-content:space-around;gap:5px;margin:20px 0}
+nav button{flex:1;font-size:12px;padding:12px 4px}
+footer{text-align:center;color:#68798d;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FLIPPER AI</div>
+<button onclick="toggleLang()" id="lang">EN</button>
+</header>
+
+<h1 id="welcome">مرحباً بك في فلبر</h1>
+<p class="muted" id="subtitle">منصة التداول الذكي التجريبي</p>
+
+<div class="card">
+<p class="muted" id="wallet">رصيد المحفظة التجريبية</p>
+<div class="balance" id="balance">$10,000.00</div>
+<div class="green" id="profit">+ $0.00 | 0%</div>
+</div>
+
+<h3 id="market">أسواق العملات الرقمية</h3>
+<div class="grid">
+<div class="card coin">
+<div><b>₿ Bitcoin</b><span class="muted">BTC</span></div>
+<strong id="btc">$95,000</strong>
+</div>
+<div class="card coin">
+<div><b>Ξ Ethereum</b><span class="muted">ETH</span></div>
+<strong id="eth">$3,200</strong>
+</div>
+<div class="card coin">
+<div><b>◎ Solana</b><span class="muted">SOL</span></div>
+<strong id="sol">$180</strong>
+</div>
+<div class="card coin">
+<div><b>✕ XRP</b><span class="muted">XRP</span></div>
+<strong id="xrp">$2.20</strong>
+</div>
+</div>
+
+<div class="card">
+<h3 id="ai">✦ محلل FLIPPER AI</h3>
+<p id="signal">إشارة تجريبية: انتظار فرصة مناسبة.</p>
+<p class="muted" id="strategy">الاستراتيجية: سكالبينج</p>
+<button class="primary" onclick="analyze()" id="analyze">تحليل السوق</button>
+</div>
+
+<div class="card">
+<h3 id="trade">التداول التجريبي</h3>
+<p id="selected">العملة: Bitcoin (BTC)</p>
+<input id="amount" type="number" value="100" min="1" max="10000" style="width:100%;padding:13px;border-radius:9px;border:0;margin:10px 0">
+<div class="actions">
+<button class="primary" onclick="buy()" id="buy">شراء</button>
+<button onclick="sell()" id="sell">بيع</button>
+</div>
+</div>
+
+<div class="card">
+<h3 id="history">سجل الصفقات</h3>
+<div id="records" class="muted">لا توجد صفقات حتى الآن</div>
+</div>
+
+<nav>
+<button onclick="scrollTo(0,0)" id="home">الرئيسية</button>
+<button onclick="document.getElementById('market').scrollIntoView()" id="markets">الأسواق</button>
+<button onclick="document.getElementById('trade').scrollIntoView()" id="trading">التداول</button>
+</nav>
+
+<footer>FLIPPER AI © 2026<br>Demo Trading Only</footer>
+
+<script>
+let balance=10000, invested=0, count=0;
+let lang="ar";
+let holdings=0;
+
+const $=id=>document.getElementById(id);
+
+function update(){
+$("balance").textContent="$"+balance.toFixed(2);
+$("profit").textContent="+ $"+(balance+invested-10000).toFixed(2);
+}
+
+function buy(){
+let amount=Number($("amount").value);
+if(amount<=0 || amount>balance)return alert("رصيد غير كافٍ أو مبلغ غير صحيح");
+balance-=amount;
+invested+=amount;
+holdings+=amount;
+count++;
+$("records").innerHTML="شراء تجريبي: $"+amount.toFixed(2)+"<br>"+$("records").innerHTML;
+update();
+}
+
+function sell(){
+if(holdings<=0)return alert("لا توجد عملات للبيع");
+balance+=holdings;
+$("records").innerHTML="بيع تجريبي: $"+holdings.toFixed(2)+"<br>"+$("records").innerHTML;
+holdings=0;
+invested=0;
+update();
+}
+
+function analyze(){
+$("signal").textContent=lang==="ar"?"إشارة تجريبية: السوق تحت المراقبة. لا توجد توصية حقيقية.":"Demo signal: Market under observation. No real recommendation.";
+}
+
+function toggleLang(){
+lang=lang==="ar"?"en":"ar";
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+$("lang").textContent=lang==="ar"?"EN":"AR";
+$("welcome").textContent=lang==="ar"?"مرحباً بك في فلبر":"Welcome to Flipper";
+$("subtitle").textContent=lang==="ar"?"منصة التداول الذكي التجريبي":"AI Trading Simulator";
+$("wallet").textContent=lang==="ar"?"رصيد المحفظة التجريبية":"Demo Wallet Balance";
+$("market").textContent=lang==="ar"?"أسواق العملات الرقمية":"Crypto Markets";
+$("ai").textContent=lang==="ar"?"✦ محلل FLIPPER AI":"✦ FLIPPER AI Analyst";
+$("trade").textContent=lang==="ar"?"التداول التجريبي":"Demo Trading";
+$("buy").textContent=lang==="ar"?"شراء":"Buy";
+$("sell").textContent=lang==="ar"?"بيع":"Sell";
+$("history").textContent=lang==="ar"?"سجل الصفقات":"Trade History";
+$("home").textContent=lang==="ar"?"الرئيسية":"Home";
+$("markets").textContent=lang==="ar"?"الأسواق":"Markets";
+$("trading").textContent=lang==="ar"?"التداول":"Trading";
+$("analyze").textContent=lang==="ar"?"تحليل السوق":"Analyze Market";
+$("strategy").textContent=lang==="ar"?"الاستراتيجية: سكالبينج":"Strategy: Scalping";
+}
+update();
+</script>
+</body>
+</html>
